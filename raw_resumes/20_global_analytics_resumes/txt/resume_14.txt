@@ -1,0 +1,29 @@
+
+Alex Candidate 14
+Email: candidate14@email.com
+Phone: +1-555-100-114
+Location: Global
+
+PROFESSIONAL SUMMARY
+Analytics professional with over 4 years of experience delivering data-driven insights across business functions.
+Experienced in combining technical analytics skills with business context to support strategic decision-making.
+
+SKILLS
+SQL, Python, Power BI, Tableau, Excel, Data Modeling, ETL, Stakeholder Communication, KPI Design
+
+WORK EXPERIENCE
+Analytics Professional – Global Analytics Firm (2020–Present)
+- Designed dashboards and reports to support executive decision-making.
+- Performed data analysis using SQL and Python to identify trends and insights.
+- Collaborated with business stakeholders to define KPIs and reporting requirements.
+- Automated reporting workflows, improving efficiency and accuracy.
+
+PROJECTS
+- Sales Performance Analytics: Built interactive dashboards to track revenue and growth metrics.
+- Operations Optimization: Analyzed operational data to identify cost-saving opportunities.
+
+EDUCATION
+Bachelor’s Degree in Analytics / Computer Science / Business
+
+CERTIFICATIONS
+Relevant analytics and BI certifications
