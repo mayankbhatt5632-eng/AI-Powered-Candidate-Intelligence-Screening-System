@@ -116,9 +116,9 @@ pip install -r requirements.txt
 
 ## 📸 Dashboard Preview
 
-The application provides an interactive dashboard for recruiters to upload resumes, rank candidates, and analyze candidate profiles.
+The application provides an interactive dashboard for recruiters to rank resumes using NLP-based similarity scoring.
 
-> **Dashboard screenshot will be added here.**
+![Dashboard Preview](assets/dashboard.png)
 ---
 
 ## 🔮 Future Improvements

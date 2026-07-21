@@ -22,14 +22,21 @@ df = load_data()
 
 # ---------------- TEXT CLEANING ----------------
 def clean_text(text):
-    text = text.lower()
+    text = str(text).lower()
     text = re.sub(r'[^a-zA-Z\s]', ' ', text)
     text = re.sub(r'\s+', ' ', text).strip()
     return text
 
 df["clean_resume_text"] = df["resume_text"].apply(clean_text)
 
-# ---------------- JOB DESCRIPTION INPUT ----------------
+# ---------------- SESSION STATE ----------------
+if "rank_clicked" not in st.session_state:
+    st.session_state.rank_clicked = False
+
+if "last_job_desc" not in st.session_state:
+    st.session_state.last_job_desc = ""
+
+# ---------------- JOB DESCRIPTION ----------------
 st.subheader("🔍 Job Description")
 
 job_desc = st.text_area(
@@ -37,10 +44,26 @@ job_desc = st.text_area(
     height=180
 )
 
-# ---------------- RANKING LOGIC ----------------
+# If user edits the JD after ranking, clear old results
+if job_desc != st.session_state.last_job_desc:
+    st.session_state.rank_clicked = False
+
+# ---------------- BUTTON ----------------
 if st.button("🚀 Rank Resumes"):
 
     clean_job = clean_text(job_desc)
+
+    if clean_job == "":
+        st.warning("⚠️ Please enter a Job Description before ranking resumes.")
+        st.stop()
+
+    st.session_state.rank_clicked = True
+    st.session_state.last_job_desc = job_desc
+
+# ---------------- DISPLAY RESULTS ----------------
+if st.session_state.rank_clicked:
+
+    clean_job = clean_text(st.session_state.last_job_desc)
 
     documents = [clean_job] + df["clean_resume_text"].tolist()
 
@@ -56,15 +79,14 @@ if st.button("🚀 Rank Resumes"):
         tfidf_matrix[1:]
     )[0]
 
-    df["similarity_score"] = scores
+    ranked_df = df.copy()
 
-    ranked_df = (
-        df.sort_values(
-            by="similarity_score",
-            ascending=False
-        )
-        .reset_index(drop=True)
-    )
+    ranked_df["similarity_score"] = scores
+
+    ranked_df = ranked_df.sort_values(
+        by="similarity_score",
+        ascending=False
+    ).reset_index(drop=True)
 
     ranked_df["rank"] = ranked_df.index + 1
 
@@ -86,7 +108,7 @@ if st.button("🚀 Rank Resumes"):
         len(ranked_df) - int(len(ranked_df) * 0.10)
     )
 
-    # ---------------- TOP TABLE ----------------
+    # ---------------- TABLE ----------------
     st.subheader("🏆 Top 20 Ranked Resumes")
 
     st.dataframe(
